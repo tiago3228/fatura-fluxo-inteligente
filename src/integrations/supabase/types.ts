@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.18"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -29,6 +29,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           brand?: string | null
@@ -74,6 +75,7 @@ export type Database = {
           name: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -107,6 +109,7 @@ export type Database = {
           sort_order: number
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           album_id: string
           caption?: string
@@ -152,6 +155,7 @@ export type Database = {
           plan_id: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           percentage: number
@@ -197,19 +201,20 @@ export type Database = {
           description: string
           first_month: string
           id: string
-          installment_amounts: Json
+          installment_amounts: NonNullable<Json>
           purchase_date: string
           total: number
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           card_id: string
           created_at?: string
           description: string
           first_month: string
           id?: string
-          installment_amounts?: Json
+          installment_amounts?: NonNullable<Json>
           purchase_date: string
           total: number
           updated_at?: string
@@ -221,7 +226,7 @@ export type Database = {
           description?: string
           first_month?: string
           id?: string
-          installment_amounts?: Json
+          installment_amounts?: NonNullable<Json>
           purchase_date?: string
           total?: number
           updated_at?: string
@@ -253,13 +258,14 @@ export type Database = {
           imported_at: string | null
           official_total: number
           original_filename: string | null
-          payments: Json
+          payments: NonNullable<Json>
           reference_month: string
           source: string
           status: string
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           card_id: string
           created_at?: string
@@ -268,7 +274,7 @@ export type Database = {
           imported_at?: string | null
           official_total: number
           original_filename?: string | null
-          payments?: Json
+          payments?: NonNullable<Json>
           reference_month: string
           source?: string
           status?: string
@@ -283,7 +289,7 @@ export type Database = {
           imported_at?: string | null
           official_total?: number
           original_filename?: string | null
-          payments?: Json
+          payments?: NonNullable<Json>
           reference_month?: string
           source?: string
           status?: string
@@ -320,6 +326,7 @@ export type Database = {
           user_id: string
           wrong_answers: number
         }
+        ComputedFields: never
         Insert: {
           correct_answers?: number
           created_at?: string
@@ -357,6 +364,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -393,6 +401,7 @@ export type Database = {
           person_id: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           card_id: string
           person_id: string
@@ -436,6 +445,7 @@ export type Database = {
           transaction_id: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -492,6 +502,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           adjustment_note?: string | null
           amount: number
@@ -552,6 +563,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -571,6 +583,7 @@ export type Database = {
           user_id: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           role?: string
@@ -605,6 +618,7 @@ export type Database = {
           warn_pct: number
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           background_image?: string | null
           compact?: boolean
@@ -639,19 +653,20 @@ export type Database = {
       }
       workspace_state: {
         Row: {
-          data: Json
+          data: NonNullable<Json>
           revision: number
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
-          data: Json
+          data: NonNullable<Json>
           revision?: number
           updated_at?: string
           workspace_id: string
         }
         Update: {
-          data?: Json
+          data?: NonNullable<Json>
           revision?: number
           updated_at?: string
           workspace_id?: string
@@ -674,6 +689,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
@@ -696,7 +712,10 @@ export type Database = {
     }
     Functions: {
       create_workspace: { Args: { p_name: string }; Returns: string }
-      ensure_user_workspace: { Args: never; Returns: string }
+      ensure_user_workspace: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -704,9 +723,16 @@ export type Database = {
         }
         Returns: boolean
       }
-      join_family_workspace: { Args: never; Returns: string }
+      join_family_workspace: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       reorder_dog_album_photos: {
-        Args: { p_album_id: string; p_photo_ids: string[]; p_workspace_id: string }
+        Args: {
+          p_album_id: string
+          p_photo_ids: string[]
+          p_workspace_id: string
+        }
         Returns: undefined
       }
       save_workspace_state: {
