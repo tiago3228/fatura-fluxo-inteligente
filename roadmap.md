@@ -1,6 +1,7 @@
 # Roadmap
 
 - [ ] Conferir a fatura fechada de dezembro/2026 salva na família: valores exatos, divisões preservadas e novos lançamentos sem pessoa.
+- [ ] Corrigir as compras ausentes de dezembro usando os anexos reenviados e conferir a tela de dezembro.
 
 - [x] Otimizar navegação, controles, telas de conta e assistente para celular; verificados em 320 e 390 px com sessão real; 8 testes passaram.
 - [ ] Revalidar a última correção de rolagem lateral no computador — sessão de teste expirou; aguarda novo login na prévia.
