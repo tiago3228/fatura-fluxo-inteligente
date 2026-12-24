@@ -1,7 +1,8 @@
 # Roadmap
 
-- [ ] Conferir a fatura fechada de dezembro/2026 salva na família: valores exatos, divisões preservadas e novos lançamentos sem pessoa.
-- [ ] Corrigir as compras ausentes de dezembro usando os anexos reenviados e conferir a tela de dezembro.
+- [x] Conferir a fatura fechada de dezembro/2026: 209 lançamentos, R$ 18.246,49; datas, descrições, cartões e parcelas idênticos ao Excel; 78 divisões preservadas e 131 lançamentos sem pessoa; 5 testes passaram.
+- [x] Repor as compras ausentes de dezembro a partir dos anexos reenviados; meses anteriores preservados, sem duplicar previsões de dezembro.
+- [ ] Conferir Compras → Período → Dezembro de 2026 na conta da usuária — acesso à sessão pessoal indisponível; os dados salvos já foram conferidos.
 
 - [x] Otimizar navegação, controles, telas de conta e assistente para celular; verificados em 320 e 390 px com sessão real; 8 testes passaram.
 - [ ] Revalidar a última correção de rolagem lateral no computador — sessão de teste expirou; aguarda novo login na prévia.
