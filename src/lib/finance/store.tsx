@@ -2628,6 +2628,23 @@ export function FinanceProvider({ children }: { children: ReactNode }) {
   );
 }
 
+/**
+ * Aplica uma ação com o mesmo histórico (desfazer/refazer) gravado pelo site.
+ * Usado pelo servidor para as alterações feitas no aplicativo de celular.
+ */
+export function applyAuditedAction(
+  before: FinanceState,
+  action: Action,
+  actor: { id: string; name: string },
+): FinanceState {
+  const next = reducer(before, action);
+  let entry = auditForAction(action, before, actor);
+  if (entry?.undo && next !== before) {
+    entry = { ...entry, redo: undoSnapshot(next, snapshotFields(entry.undo)) };
+  }
+  return entry ? reducer(next, { type: "appendAudit", entry }) : next;
+}
+
 export function useFinance() {
   const v = useContext(Ctx);
   if (!v) throw new Error("useFinance fora do FinanceProvider");

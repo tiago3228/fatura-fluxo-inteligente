@@ -30,6 +30,11 @@ import { Route as AuthenticatedFaturasIndexRouteImport } from './routes/_authent
 import { Route as AuthenticatedFaturasIdRouteImport } from './routes/_authenticated/faturas.$id'
 import { Route as AuthenticatedPessoasIndexRouteImport } from './routes/_authenticated/pessoas.index'
 import { Route as AuthenticatedPessoasIdRouteImport } from './routes/_authenticated/pessoas.$id'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicFinanceAssignmentsRouteImport } from './routes/api/public/finance.assignments'
+import { Route as ApiPublicFinanceOverviewRouteImport } from './routes/api/public/finance.overview'
+import { Route as ApiPublicFinancePaymentsRouteImport } from './routes/api/public/finance.payments'
+import { Route as ApiPublicFinancePurchasesRouteImport } from './routes/api/public/finance.purchases'
 
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
@@ -144,6 +149,35 @@ const AuthenticatedPessoasIdRoute = AuthenticatedPessoasIdRouteImport.update({
   path: '/pessoas/$id',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicFinanceAssignmentsRoute =
+  ApiPublicFinanceAssignmentsRouteImport.update({
+    id: '/api/public/finance/assignments',
+    path: '/api/public/finance/assignments',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicFinanceOverviewRoute =
+  ApiPublicFinanceOverviewRouteImport.update({
+    id: '/api/public/finance/overview',
+    path: '/api/public/finance/overview',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicFinancePaymentsRoute =
+  ApiPublicFinancePaymentsRouteImport.update({
+    id: '/api/public/finance/payments',
+    path: '/api/public/finance/payments',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicFinancePurchasesRoute =
+  ApiPublicFinancePurchasesRouteImport.update({
+    id: '/api/public/finance/purchases',
+    path: '/api/public/finance/purchases',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
@@ -163,9 +197,14 @@ export interface FileRoutesByFullPath {
   '/cartoes/$id': typeof AuthenticatedCartoesIdRoute
   '/faturas/$id': typeof AuthenticatedFaturasIdRoute
   '/pessoas/$id': typeof AuthenticatedPessoasIdRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
   '/cartoes/': typeof AuthenticatedCartoesIndexRoute
   '/faturas/': typeof AuthenticatedFaturasIndexRoute
   '/pessoas/': typeof AuthenticatedPessoasIndexRoute
+  '/api/public/finance/assignments': typeof ApiPublicFinanceAssignmentsRoute
+  '/api/public/finance/overview': typeof ApiPublicFinanceOverviewRoute
+  '/api/public/finance/payments': typeof ApiPublicFinancePaymentsRoute
+  '/api/public/finance/purchases': typeof ApiPublicFinancePurchasesRoute
 }
 export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
@@ -185,9 +224,14 @@ export interface FileRoutesByTo {
   '/cartoes/$id': typeof AuthenticatedCartoesIdRoute
   '/faturas/$id': typeof AuthenticatedFaturasIdRoute
   '/pessoas/$id': typeof AuthenticatedPessoasIdRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
   '/cartoes': typeof AuthenticatedCartoesIndexRoute
   '/faturas': typeof AuthenticatedFaturasIndexRoute
   '/pessoas': typeof AuthenticatedPessoasIndexRoute
+  '/api/public/finance/assignments': typeof ApiPublicFinanceAssignmentsRoute
+  '/api/public/finance/overview': typeof ApiPublicFinanceOverviewRoute
+  '/api/public/finance/payments': typeof ApiPublicFinancePaymentsRoute
+  '/api/public/finance/purchases': typeof ApiPublicFinancePurchasesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -209,9 +253,14 @@ export interface FileRoutesById {
   '/_authenticated/cartoes/$id': typeof AuthenticatedCartoesIdRoute
   '/_authenticated/faturas/$id': typeof AuthenticatedFaturasIdRoute
   '/_authenticated/pessoas/$id': typeof AuthenticatedPessoasIdRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
   '/_authenticated/cartoes/': typeof AuthenticatedCartoesIndexRoute
   '/_authenticated/faturas/': typeof AuthenticatedFaturasIndexRoute
   '/_authenticated/pessoas/': typeof AuthenticatedPessoasIndexRoute
+  '/api/public/finance/assignments': typeof ApiPublicFinanceAssignmentsRoute
+  '/api/public/finance/overview': typeof ApiPublicFinanceOverviewRoute
+  '/api/public/finance/payments': typeof ApiPublicFinancePaymentsRoute
+  '/api/public/finance/purchases': typeof ApiPublicFinancePurchasesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -233,9 +282,14 @@ export interface FileRouteTypes {
     | '/cartoes/$id'
     | '/faturas/$id'
     | '/pessoas/$id'
+    | '/api/public/version'
     | '/cartoes/'
     | '/faturas/'
     | '/pessoas/'
+    | '/api/public/finance/assignments'
+    | '/api/public/finance/overview'
+    | '/api/public/finance/payments'
+    | '/api/public/finance/purchases'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/auth'
@@ -255,9 +309,14 @@ export interface FileRouteTypes {
     | '/cartoes/$id'
     | '/faturas/$id'
     | '/pessoas/$id'
+    | '/api/public/version'
     | '/cartoes'
     | '/faturas'
     | '/pessoas'
+    | '/api/public/finance/assignments'
+    | '/api/public/finance/overview'
+    | '/api/public/finance/payments'
+    | '/api/public/finance/purchases'
   id:
     | '__root__'
     | '/_authenticated'
@@ -278,15 +337,25 @@ export interface FileRouteTypes {
     | '/_authenticated/cartoes/$id'
     | '/_authenticated/faturas/$id'
     | '/_authenticated/pessoas/$id'
+    | '/api/public/version'
     | '/_authenticated/cartoes/'
     | '/_authenticated/faturas/'
     | '/_authenticated/pessoas/'
+    | '/api/public/finance/assignments'
+    | '/api/public/finance/overview'
+    | '/api/public/finance/payments'
+    | '/api/public/finance/purchases'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
+  ApiPublicFinanceAssignmentsRoute: typeof ApiPublicFinanceAssignmentsRoute
+  ApiPublicFinanceOverviewRoute: typeof ApiPublicFinanceOverviewRoute
+  ApiPublicFinancePaymentsRoute: typeof ApiPublicFinancePaymentsRoute
+  ApiPublicFinancePurchasesRoute: typeof ApiPublicFinancePurchasesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -438,6 +507,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPessoasIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/finance/assignments': {
+      id: '/api/public/finance/assignments'
+      path: '/api/public/finance/assignments'
+      fullPath: '/api/public/finance/assignments'
+      preLoaderRoute: typeof ApiPublicFinanceAssignmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/finance/overview': {
+      id: '/api/public/finance/overview'
+      path: '/api/public/finance/overview'
+      fullPath: '/api/public/finance/overview'
+      preLoaderRoute: typeof ApiPublicFinanceOverviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/finance/payments': {
+      id: '/api/public/finance/payments'
+      path: '/api/public/finance/payments'
+      fullPath: '/api/public/finance/payments'
+      preLoaderRoute: typeof ApiPublicFinancePaymentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/finance/purchases': {
+      id: '/api/public/finance/purchases'
+      path: '/api/public/finance/purchases'
+      fullPath: '/api/public/finance/purchases'
+      preLoaderRoute: typeof ApiPublicFinancePurchasesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -490,6 +594,11 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
+  ApiPublicFinanceAssignmentsRoute: ApiPublicFinanceAssignmentsRoute,
+  ApiPublicFinanceOverviewRoute: ApiPublicFinanceOverviewRoute,
+  ApiPublicFinancePaymentsRoute: ApiPublicFinancePaymentsRoute,
+  ApiPublicFinancePurchasesRoute: ApiPublicFinancePurchasesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
